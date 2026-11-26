@@ -1,0 +1,11 @@
+{
+  "name": "xmas-wish-tree",
+  "version": "1.0.0",
+  "description": "圣诞许愿树 · 3D 圣诞树 + 多人共享留言贺卡（零依赖）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=16" },
+  "license": "MIT"
+}
