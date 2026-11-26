@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<meta name="theme-color" content="#04120c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="description" content="一棵会呼吸的圣诞树，写下你的祝福，挂在树上，等别人来读。" />
+<title>圣诞许愿树 · Merry Christmas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body class="booting">
+
+<canvas id="sky"></canvas>
+<canvas id="tree"></canvas>
+<div class="vignette"></div>
+
+<header class="hud">
+  <h1 class="hud-title">圣诞许愿树</h1>
+  <p class="hud-sub">Merry Christmas · <span id="hudYear">2026</span></p>
+</header>
+
+<div class="hint" id="hint">
+  <span>拖动旋转</span><i></i><span>双指缩放</span><i></i><span>点亮灯饰读贺卡</span>
+</div>
+
+<div class="dock">
+  <button class="btn btn-primary" id="btnWrite" type="button">
+    <span class="ico">✎</span><span>写一张贺卡</span>
+  </button>
+  <button class="btn" id="btnWall" type="button">
+    <span class="ico">❄</span><span>贺卡墙</span>
+  </button>
+</div>
+
+<!-- 进场动画 -->
+<div class="entry" id="entry" aria-hidden="true">
+  <div class="entry-letters" id="entryLetters"></div>
+  <div class="entry-sub">— 愿你所愿，皆如所愿 —</div>
+</div>
+
+<!-- 加载动画 -->
+<div class="loader" id="loader">
+  <div class="loader-ring"></div>
+  <svg class="loader-tree" viewBox="0 0 100 120" fill="none" aria-hidden="true">
+    <path class="lt-path" d="M50 8 L66 44 L58 44 L76 80 L64 80 L88 112 L12 112 L36 80 L24 80 L42 44 L34 44 Z" />
+    <path class="lt-line" d="M50 112 L50 118" />
+    <circle class="lt-star" cx="50" cy="9" r="3" />
+  </svg>
+  <p class="loader-text" id="loaderText">Loading the magic</p>
+  <div class="loader-bar"><i id="loaderBar"></i></div>
+  <div class="loader-pct"><span id="loaderPct">0</span><em>%</em></div>
+</div>
+
+<!-- 贺卡弹层 -->
+<div class="card-layer" id="cardLayer" aria-hidden="true"></div>
+<!-- 贺卡墙 -->
+<div class="sheet wall-sheet" id="wallSheet" aria-hidden="true"></div>
+<!-- 写贺卡 -->
+<div class="sheet write-sheet" id="writeSheet" aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/js/snow.js"></script>
+<script src="/js/tree.js"></script>
+<script src="/js/cards.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
